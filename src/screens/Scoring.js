@@ -14,7 +14,9 @@ const Scoring = ({route, navigation}) => {
     const [actionFinished, setActionFinished] = useState(true);
 
     function handleActionClick(value) {
+        console.log("action click"+ value)
         if(actionFinished) {
+            // starting by clicking on the action 
             setAction({
                 team: null,
                 player: null,
@@ -22,10 +24,14 @@ const Scoring = ({route, navigation}) => {
             })
             setActionFinished(false)
         }
+        // startin by clicking on the player jersey
     }
 
     function handlePlayerClick(player, team) {
+        console.log("player click"+ player)
+
         if(action != null && !actionFinished) {
+            // starting by clicking on the action
             setAction((previous) => {
                 return {
                     ...previous,
@@ -41,18 +47,21 @@ const Scoring = ({route, navigation}) => {
                 ]
             })
 
+            console.log(action)
             setActionFinished(true);
+        } else if (action == null && actionFinished) {
+            // starting by clicking on the player jersey
         }
 
     }
   return <>
     <View style={styles.wrapper} >
         <View style={styles.jerseyContainer1}>
-            <Jersey color="orange" number={5} />
-            <Jersey color="orange" number={3} />
-            <Jersey color="orange" number={1} />
-            <Jersey color="orange" number={4} />
-            <Jersey color="orange" number={2} />
+            <Jersey color="orange" number={5} action={handlePlayerClick} />
+            <Jersey color="orange" number={3} action={handlePlayerClick} />
+            <Jersey color="orange" number={1} action={handlePlayerClick} />
+            <Jersey color="orange" number={4} action={handlePlayerClick} />
+            <Jersey color="orange" number={2} action={handlePlayerClick} />
         </View>
         <View style={styles.pointContainer} >
             <ScoreButton text="3" visible={true} bg={color.paleOrange} value={3} action={handleActionClick} />
@@ -76,11 +85,11 @@ const Scoring = ({route, navigation}) => {
             <ScoreButton text="1" visible={true} bg={color.paleBlue} value={1} action={handleActionClick}/>
         </View>
         <View style={styles.jerseyContainer2}>
-            <Jersey color="blue" number={5} />
-            <Jersey color="blue" number={3} />
-            <Jersey color="blue" number={1} />
-            <Jersey color="blue" number={4} />
-            <Jersey color="blue" number={2} />
+            <Jersey color="blue" number={5} action={handlePlayerClick} />
+            <Jersey color="blue" number={3} action={handlePlayerClick} />
+            <Jersey color="blue" number={1} action={handlePlayerClick} />
+            <Jersey color="blue" number={4} action={handlePlayerClick} />
+            <Jersey color="blue" number={2} action={handlePlayerClick} />
         </View>
         <View style={styles.bottom} >
             <TouchableOpacity style={[styles.bottomBtn1, Platform.OS === "ios" ? styles.shadowIOS : styles.shadowAndroid]}><FontAwesome5 name="list" size={22} color="black" /></TouchableOpacity>
