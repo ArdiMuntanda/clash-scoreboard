@@ -5,7 +5,7 @@ import { color } from '../utils/colors';
 
 const Jersey = (props) => {
   return (
-    <TouchableOpacity style={[styles.container, Platform.OS === "ios" ? styles.shadowIOS : styles.shadowAndroid]} onPress={() => { props.action() }}>
+    <TouchableOpacity style={[styles.container, Platform.OS === "ios" ? styles.shadowIOS : styles.shadowAndroid]} onPress={() => { props.action(props.id, props.team) }}>
         <FontAwesome5 name="tshirt" size={35} color={props.color == "orange" ? color.primary : color.secondary} />
         <Text style={styles.number}>{props.number}</Text>
     </TouchableOpacity>

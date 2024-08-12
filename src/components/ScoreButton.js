@@ -3,7 +3,9 @@ import { StyleSheet, TouchableOpacity, Text, Dimensions, Platform } from 'react-
 
 const ScoreButton = (props) => {
     function handlePress() {
-        props.action(props.value);
+        if (props.action != null) {
+            props.action(props.value);
+        }
     }
   return <TouchableOpacity style={[props.type === "timer" ? styles.timer : styles.pointButton, 
   Platform.OS === "ios" ? styles.shadowIOS : styles.shadowAndroid,
